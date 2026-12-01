@@ -3,6 +3,11 @@ export const CONFIG = {
   powerAutomateUrl: 'https://default1c0051dd45964b1a9849d060735057.69.environment.api.powerplatform.com:443/powerautomate/automations/direct/cu/13/workflows/3ee4e252a1f045139848bb62d020f170/triggers/manual/paths/invoke?api-version=1&sp=%2Ftriggers%2Fmanual%2Frun&sv=1.0&sig=-uAbXesA-QJFulrqqpLG1C3EOdbCI77L2RcKSZ8kXAc',
 
   // Opciones del formulario
+  rejillas: [
+    'Mejoramiento de Rejilla (superior)',
+    'Mejoramiento de Malla(interior)',
+    'Se Instaló rejilla nueva'
+  ],
   retiro: { etiqueta: '¿La SED tiene retiro?', opciones: ['Sí', 'No'] },
   candadoElectronico: { etiqueta: '¿Cuenta con candado electrónico?', opciones: ['Sí', 'No'] },
   clasificacion: {
@@ -28,7 +33,7 @@ export function validar(p, catalog) {
   if (!Object.hasOwn(catalog, p.sed)) errors.sed = 'Selecciona una SED válida.';
   if (!catalog[p.sed] || p.alimentador !== catalog[p.sed]) errors.alimentador = 'No existe un alimentador válido para esta SED.';
   if (!p.responsable?.trim()) errors.responsable = 'Ingresa el nombre y apellido del responsable.';
-  if (!Array.isArray(p.rejillasIntervenidas) || !p.rejillasIntervenidas.length || p.rejillasIntervenidas.some(v => !['Rejilla(superior)','Malla(interior)'].includes(v))) errors.rejillas = 'Selecciona al menos una.';
+  if (!Array.isArray(p.rejillasIntervenidas) || !p.rejillasIntervenidas.length || p.rejillasIntervenidas.some(v => !CONFIG.rejillas.includes(v))) errors.rejillas = 'Selecciona al menos una.';
   if (!CONFIG.retiro.opciones.includes(p.retiro)) errors.retiro = 'Selecciona una opción.';
   if (!CONFIG.candadoElectronico.opciones.includes(p.candadoElectronico)) errors.candadoElectronico = 'Selecciona una opción.';
   const clasifValores = CONFIG.clasificacion.opciones.map(o => o.valor);
